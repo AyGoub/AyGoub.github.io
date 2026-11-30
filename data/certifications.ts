@@ -7,6 +7,8 @@ export interface Certification {
   status: 'completed' | 'in_progress' | 'planned'
   date: string
   credential?: string
+  /** Image of the first page of the credential, shown on hover. */
+  preview?: string
   skills: string[]
 }
 
@@ -18,6 +20,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2026-11',
     credential: '/certifications/Saviynt-PAM-Level-200.pdf',
+    preview: '/certifications/previews/Saviynt-PAM-Level-200.jpg',
     skills: ['PAM', 'IAM'],
   },
   {
@@ -27,6 +30,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2026-11',
     credential: '/certifications/Saviynt-PAM-Level-100.pdf',
+    preview: '/certifications/previews/Saviynt-PAM-Level-100.jpg',
     skills: ['PAM', 'IAM'],
   },
   {
@@ -36,6 +40,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2026-11',
     credential: '/certifications/CyberArk-Vendor-PAM.pdf',
+    preview: '/certifications/previews/CyberArk-Vendor-PAM.jpg',
     skills: ['PAM', 'Remote Access'],
   },
   {
@@ -45,6 +50,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2026-11',
     credential: '/certifications/CyberArk-PAM-Administration.pdf',
+    preview: '/certifications/previews/CyberArk-PAM-Administration.jpg',
     skills: ['PAM', 'IAM', 'Administration'],
   },
   {
@@ -54,6 +60,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2026-10',
     credential: '/certifications/CyberArk-PAM-Install-Configure.pdf',
+    preview: '/certifications/previews/CyberArk-PAM-Install-Configure.jpg',
     skills: ['PAM', 'Deployment'],
   },
   {
@@ -63,6 +70,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2026-08',
     credential: '/certifications/Cisco-Introduction-to-Cybersecurity.pdf',
+    preview: '/certifications/previews/Cisco-Introduction-to-Cybersecurity.jpg',
     skills: ['Security Fundamentals', 'Networking'],
   },
   {
@@ -72,6 +80,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2025-12',
     credential: '/certifications/THM-ZX3ENFTICE.pdf',
+    preview: '/certifications/previews/THM-ZX3ENFTICE.jpg',
     skills: ['Hands-on Labs', 'Security Fundamentals'],
   },
   {
@@ -81,6 +90,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2025-10',
     credential: '/certifications/THM-IO0ENMJOKE.pdf',
+    preview: '/certifications/previews/THM-IO0ENMJOKE.jpg',
     skills: ['Web Security', 'Enumeration', 'Exploitation'],
   },
   {
@@ -90,6 +100,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2025-07',
     credential: '/certifications/THM-D1HNOAGTNF.pdf',
+    preview: '/certifications/previews/THM-D1HNOAGTNF.jpg',
     skills: ['Penetration Testing', 'Linux', 'Networking'],
   },
   {
@@ -99,6 +110,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2025-06',
     credential: '/certifications/THM-UIEHN9AGLM.pdf',
+    preview: '/certifications/previews/THM-UIEHN9AGLM.jpg',
     skills: ['Recon', 'Privilege Escalation', 'Reporting'],
   },
   {
@@ -108,6 +120,7 @@ export const certifications: Certification[] = [
     status: 'completed',
     date: '2025-02',
     credential: '/certifications/THM-2VA9D29GVH.pdf',
+    preview: '/certifications/previews/THM-2VA9D29GVH.jpg',
     skills: ['Hands-on Labs', 'Problem Solving', 'Security Fundamentals'],
   },
   {
