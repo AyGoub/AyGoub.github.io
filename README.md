@@ -18,7 +18,6 @@ Visit the live site: [https://aygoub.github.io/](https://aygoub.github.io/)
 - **TryHackMe Integration**: Live stats and achievements from TryHackMe
 - **CTF Writeups**: Detailed walkthroughs and solutions
 - **Certifications**: Showcase of cybersecurity certifications
-- **Interactive Resume**: Embedded CV with download option
 - **Contact Form**: EmailJS integration for direct communication
 - **Smooth Animations**: Framer Motion for fluid transitions
 - **SEO Optimized**: Meta tags and structured data
@@ -50,14 +49,12 @@ Visit the live site: [https://aygoub.github.io/](https://aygoub.github.io/)
 │   ├── Footer.tsx
 │   ├── Header.tsx
 │   ├── Hero.tsx
-│   ├── Resume.tsx
 │   ├── Skills.tsx
 │   ├── TryHackMe.tsx
 │   └── Writeups.tsx
 ├── contexts/             # React contexts
 ├── public/               # Static assets
 │   ├── certifications/   # Certificate PDFs
-│   ├── cv/              # Resume/CV files
 │   ├── logos/           # Technology logos
 │   ├── writeups/        # CTF writeup PDFs
 │   └── profile-picture.jpg
@@ -128,10 +125,6 @@ npm run build
 
 1. Add your writeup PDF to `public/writeups/`
 2. Update `public/writeups/meta.json` with writeup metadata
-
-### Updating Resume
-
-Replace `public/cv/AyGoub_CV.pdf` with your updated CV.
 
 ## 🔧 Configuration
 

@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import ScrambleText from '@/components/ScrambleText'
 
 /* Shared building blocks for the terminal look used by every section. */
 
@@ -19,7 +20,9 @@ export function SectionHeader({ cmd, path, title, lead }: { cmd: string; path?: 
   return (
     <header className="mb-10">
       <PromptLine path={path} cmd={cmd} />
-      <h2 className="section-title mt-2">{title}</h2>
+      <h2 className="section-title mt-2">
+        <ScrambleText text={title} />
+      </h2>
       {lead && <p className="section-lead mt-3">{lead}</p>}
     </header>
   )

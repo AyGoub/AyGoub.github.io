@@ -87,7 +87,7 @@ const Contact = () => {
   ]
 
   return (
-    <section id="contact" className="py-20 bg-dark-900 border-t border-dark-700">
+    <section id="contact" className="py-20 border-t border-dark-700">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           <SectionHeader cmd="./contact.sh" title={t('contact.title')} lead={t('contact.subtitle')} />

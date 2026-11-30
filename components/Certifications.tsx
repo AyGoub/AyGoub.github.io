@@ -3,56 +3,10 @@
 import { CheckCircle, Download, ExternalLink } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { SectionHeader, Tag } from '@/components/term'
+import { certifications } from '@/data/certifications'
 
 const Certifications = () => {
   const { t } = useLanguage()
-
-  const certifications = [
-    {
-      id: 1,
-      name: "TryHackMe – Pre Security",
-      issuer: "TryHackMe",
-      status: "completed",
-      date: "2025",
-      badge: null,
-      credential: "/certifications/THM-2VA9D29GVH.pdf",
-      description: "Official TryHackMe certificate",
-      skills: ["Hands-on Labs", "Problem Solving", "Security Fundamentals"]
-    },
-    {
-      id: 2,
-      name: "TryHackMe – Jr Penetration Tester",
-      issuer: "TryHackMe",
-      status: "completed",
-      date: "2025",
-      badge: null,
-      credential: "/certifications/THM-D1HNOAGTNF.pdf",
-      description: "Official TryHackMe certificate",
-      skills: ["Penetration Testing", "Linux", "Networking"]
-    },
-    {
-      id: 3,
-      name: "TryHackMe – Web Fundamentals",
-      issuer: "TryHackMe",
-      status: "completed",
-      date: "2025",
-      badge: null,
-      credential: "/certifications/THM-IO0ENMJOKE.pdf",
-      description: "Official TryHackMe certificate",
-      skills: ["Web Security", "Enumeration", "Exploitation"]
-    },
-    {
-      id: 4,
-      name: "TryHackMe – Cyber Security 101",
-      issuer: "TryHackMe",
-      status: "completed",
-      date: "2025",
-      badge: null,
-      credential: "/certifications/THM-UIEHN9AGLM.pdf",
-      description: "Official TryHackMe certificate",
-      skills: ["Recon", "Privilege Escalation", "Reporting"]
-    }
-  ]
 
   // Skill tags are stored in English; use the translation when there is one
   const skillLabel = (skill: string) => {

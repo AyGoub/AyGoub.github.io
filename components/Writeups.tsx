@@ -23,7 +23,7 @@ const Writeups = () => {
   const list = sortedWriteups.filter(w => !filter || w.category === filter)
 
   return (
-    <section id="writeups" className="py-20 bg-dark-900 border-t border-dark-700">
+    <section id="writeups" className="py-20 border-t border-dark-700">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           <SectionHeader cmd="ls ~/writeups --sort=date" title={t('writeups.title')} lead={t('writeups.subtitle')} />

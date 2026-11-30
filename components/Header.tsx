@@ -68,14 +68,6 @@ const Header = () => {
 
           {/* Right side: Language toggle + Mobile menu button */}
           <div className="flex items-center space-x-3">
-            <a
-              href={t('resume.cvFile')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-block font-mono text-sm px-3 py-1 rounded border border-primary-500 text-primary-400 hover:bg-primary-500 hover:text-dark-900 transition-colors"
-            >
-              cv.pdf
-            </a>
             {/* Language Toggle */}
             <div className="flex items-center border border-dark-600 rounded overflow-hidden text-xs font-mono">
               <button

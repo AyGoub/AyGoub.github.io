@@ -3,6 +3,8 @@
 import { lazy, Suspense } from 'react'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
+import BootLoader from '@/components/BootLoader'
+import Reveal from '@/components/Reveal'
 
 // Lazy load components for better performance
 const About = lazy(() => import('@/components/About'))
@@ -11,7 +13,6 @@ const Certifications = lazy(() => import('@/components/Certifications'))
 const Projects = lazy(() => import('@/components/Projects'))
 const TryHackMe = lazy(() => import('@/components/TryHackMe'))
 const Writeups = lazy(() => import('@/components/Writeups'))
-const Resume = lazy(() => import('@/components/Resume'))
 const Contact = lazy(() => import('@/components/Contact'))
 const Footer = lazy(() => import('@/components/Footer'))
 
@@ -24,36 +25,50 @@ const LoadingSpinner = () => (
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-dark-900">
+    <main className="min-h-screen">
+      <BootLoader />
       <Header />
       <Hero />
-      <Suspense fallback={<LoadingSpinner />}>
-        <About />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Skills />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Certifications />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Projects />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <TryHackMe />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Writeups />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Resume />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Contact />
-      </Suspense>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Footer />
-      </Suspense>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <About />
+        </Suspense>
+      </Reveal>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Skills />
+        </Suspense>
+      </Reveal>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Certifications />
+        </Suspense>
+      </Reveal>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Projects />
+        </Suspense>
+      </Reveal>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <TryHackMe />
+        </Suspense>
+      </Reveal>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Writeups />
+        </Suspense>
+      </Reveal>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Contact />
+        </Suspense>
+      </Reveal>
+      <Reveal>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Footer />
+        </Suspense>
+      </Reveal>
     </main>
   )
 }

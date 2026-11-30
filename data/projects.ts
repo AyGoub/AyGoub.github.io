@@ -1147,7 +1147,6 @@ A comprehensive personal portfolio website designed to showcase my cybersecurity
 ## ✨ Key Features
 
 • **Dynamic Project Pages** - Each project has detailed page with full descriptions
-• **Bilingual CV Support** - Toggle between French and English resume versions
 • **TryHackMe Integration** - Display real-time stats and achievements
 • **CTF Writeups Section** - Showcase penetration testing writeups
 • **Skills Visualization** - Interactive display of technical skills
@@ -1212,7 +1211,6 @@ Un site portfolio personnel complet conçu pour présenter mon expertise en cybe
 ## ✨ Fonctionnalités principales
 
 • **Pages de projets dynamiques** - Chaque projet dispose d'une page détaillée
-• **CV bilingue** - Basculer entre les versions française et anglaise du CV
 • **Intégration TryHackMe** - Affichage des statistiques et réalisations en temps réel
 • **Section Writeups CTF** - Présentation des writeups de tests de pénétration
 • **Visualisation des compétences** - Affichage interactif des compétences techniques
@@ -1263,7 +1261,7 @@ Déploiement automatisé avec GitHub Actions :
       "Configuring Next.js for static export compatible with GitHub Pages",
       "Implementing dynamic routes while maintaining static generation",
       "Creating smooth animations without impacting performance",
-      "Managing bilingual content (French/English) for CV section",
+      "Managing bilingual content (French/English)",
       "Integrating external data (TryHackMe stats) in a static site"
     ],
     solutions: [

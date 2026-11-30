@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, KeyboardEvent, ReactNode } from 'react'
 import { projects } from '@/data/projects'
+import { certifications } from '@/data/certifications'
+import ScrambleText from '@/components/ScrambleText'
 import { sortedWriteups } from '@/data/writeups'
 import { useLanguage, translate } from '@/contexts/LanguageContext'
 import type { Language } from '@/locales/translations'
@@ -24,13 +26,6 @@ const THM = {
     ['Red Teaming', 5, 36],
   ] as [string, number, number][],
 }
-
-const CERTS = [
-  ['TryHackMe – Pre Security', '/certifications/THM-2VA9D29GVH.pdf'],
-  ['TryHackMe – Jr Penetration Tester', '/certifications/THM-D1HNOAGTNF.pdf'],
-  ['TryHackMe – Web Fundamentals', '/certifications/THM-IO0ENMJOKE.pdf'],
-  ['TryHackMe – Cyber Security 101', '/certifications/THM-UIEHN9AGLM.pdf'],
-]
 
 const SKILLS: [string, string, string[]][] = [
   ['pentesting', 'Pentesting', ['Nmap', 'Burp Suite', 'Metasploit', 'Hydra', 'John the Ripper', 'SQLmap', 'Gobuster', 'Netcat']],
@@ -56,7 +51,6 @@ const DIRS: Record<string, string> = {
   projects: 'projects',
   tryhackme: 'tryhackme',
   writeups: 'writeups',
-  resume: 'resume',
   contact: 'contact',
 }
 
@@ -68,7 +62,7 @@ const WRITEUP_FILTERS: Record<string, string> = {
 
 const COMMANDS = [
   'help', 'whoami', 'about', 'neofetch', 'skills', 'projects', 'open', 'writeups', 'read',
-  'thm', 'certs', 'contact', 'cv', 'ls', 'cd', 'cat', 'nmap', 'hack', 'matrix', 'sudo',
+  'thm', 'certs', 'contact', 'ls', 'cd', 'cat', 'nmap', 'hack', 'matrix', 'sudo',
   'history', 'lang', 'date', 'echo', 'clear', 'exit',
 ]
 
@@ -126,7 +120,6 @@ export default function Terminal() {
   const bodyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
-  const booted = useRef(false)
   const runRef = useRef<(c: string) => void>(() => {})
   const busyRef = useRef(false)
   busyRef.current = busy
@@ -221,7 +214,6 @@ export default function Terminal() {
             ['thm', 'thm', t('terminal.help.thm')],
             ['certs', 'certs', t('terminal.help.certs')],
             ['contact', 'contact', t('terminal.help.contact')],
-            ['cv', 'cv', t('terminal.downloadCv')],
             ['ls / cd <dir>', 'ls', t('terminal.help.nav')],
             ['nmap ayoub', 'nmap ayoub', t('terminal.help.nmap')],
             ['sudo hire-me', 'sudo hire-me', t('terminal.help.sudo')],
@@ -242,7 +234,7 @@ export default function Terminal() {
     whoami: () =>
       push(
         <div>
-          <div className="text-3xl md:text-5xl font-extrabold tracking-tight text-white my-1">Ayoub Goubraim</div>
+          <div className="text-3xl md:text-5xl font-extrabold tracking-tight text-white my-1"><ScrambleText text="Ayoub Goubraim" duration={1100} /></div>
           <div className="text-primary-300">{t('hero.subtitle')} · ENSICAEN</div>
           <div className="text-gray-400 mt-2 max-w-2xl">{t('hero.description')}</div>
         </div>
@@ -279,7 +271,7 @@ export default function Terminal() {
               ['Packages', t('terminal.neofetch.packages', { p: projects.length, w: sortedWriteups.length })],
               ['Rank', t('terminal.neofetch.rank')],
               ['Shell', 'zsh + burpsuite + nmap'],
-              ['Seeking', t('terminal.neofetch.seeking')],
+              ['Work', t('terminal.neofetch.seeking')],
             ] as [string, ReactNode][]).map(([k, v]) => (
               <div key={k}><span className="text-primary-400 font-bold">{k}</span>: <span className="text-gray-300">{v}</span></div>
             ))}
@@ -399,8 +391,8 @@ export default function Terminal() {
     certs: () =>
       push(
         <div>
-          {CERTS.map(([name, link]) => (
-            <div key={link}><span className="text-primary-400">✓ </span><A href={link}>{name}</A></div>
+          {certifications.map(c => (
+            <div key={c.id}><span className="text-primary-400">✓ </span>{c.credential ? <A href={c.credential}>{c.name}</A> : c.name}</div>
           ))}
         </div>
       ),
@@ -415,12 +407,6 @@ export default function Terminal() {
         </div>
       ),
 
-    cv: () => {
-      const file = t('resume.cvFile')
-      openUrl(file)
-      push(<span>{t('terminal.opening')} <A href={file}>{file.split('/').pop()}</A> …</span>)
-    },
-
     ls: ([flag]) =>
       push(
         <div className="flex flex-wrap gap-x-5 gap-y-1">
@@ -429,7 +415,6 @@ export default function Terminal() {
             <C key={d} c={`cd ${d}`}><span className="text-sky-400">{d}/</span></C>
           ))}
           <C c="cat README.md"><span className="text-gray-300">README.md</span></C>
-          <C c="cv"><span className="text-gray-300">cv.pdf</span></C>
         </div>
       ),
 
@@ -448,7 +433,6 @@ export default function Terminal() {
     cat: ([file]) => {
       if (!file) return push(<span className="text-amber-300">usage: cat &lt;file&gt;</span>)
       if (file === 'README.md') return cmd.about([])
-      if (file === 'cv.pdf') return push(<span className="text-gray-400">cat: cv.pdf: {t('terminal.binary')} <C c="cv" /></span>)
       if (file === '.flag.txt' || file === 'flag.txt') {
         return push(
           <div>
@@ -523,8 +507,7 @@ export default function Terminal() {
             <div key="g" className="inline-block my-1 px-6 py-2 border-2 border-primary-400 text-primary-300 font-bold tracking-widest">{t('terminal.granted')}</div>,
             <span key="t" className="text-gray-300">{t('terminal.decision')}</span>,
             <span key="m">  1. <A href={`mailto:${CONTACT.email}`}>{CONTACT.email}</A></span>,
-            <span key="c">  2. <C c="cv">{t('terminal.downloadCv')}</C></span>,
-            <span key="l">  3. <A href={CONTACT.linkedin}>LinkedIn</A></span>,
+            <span key="l">  2. <A href={CONTACT.linkedin}>LinkedIn</A></span>,
           ],
           200
         )
@@ -557,7 +540,6 @@ export default function Terminal() {
 
   // aliases
   cmd.ll = cmd.ls
-  cmd.resume = cmd.cv
   cmd.hire = () => cmd.sudo(['hire-me'])
   cmd.cert = cmd.certs
   cmd.tryhackme = cmd.thm
@@ -597,8 +579,6 @@ export default function Terminal() {
   /* -------------------------------------------------------------- */
 
   useEffect(() => {
-    if (booted.current) return
-    booted.current = true
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const word = 'whoami'
     if (reduce) {
@@ -606,14 +586,9 @@ export default function Terminal() {
       return
     }
     setBusy(true)
-    word.split('').forEach((_, i) => {
-      timers.current.push(setTimeout(() => setInput(word.slice(0, i + 1)), 500 + i * 90))
-    })
-    timers.current.push(
-      setTimeout(() => {
-        setBusy(false)
-      }, 500 + word.length * 90 + 250)
-    )
+    const ids = word.split('').map((_, i) => setTimeout(() => setInput(word.slice(0, i + 1)), 500 + i * 90))
+    ids.push(setTimeout(() => setBusy(false), 500 + word.length * 90 + 250))
+    return () => ids.forEach(clearTimeout)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -668,7 +643,7 @@ export default function Terminal() {
       else if (c === 'open') pool = projects.map(p => p.slug)
       else if (c === 'read') pool = sortedWriteups.map(w => w.key)
       else if (c === 'writeups') pool = Object.keys(WRITEUP_FILTERS)
-      else if (c === 'cat') pool = ['README.md', 'cv.pdf']
+      else if (c === 'cat') pool = ['README.md']
       else if (c === 'lang') pool = ['fr', 'en']
       else if (c === 'sudo') pool = ['hire-me']
       pool = pool.map(p => `${c} ${p}`)
@@ -725,7 +700,7 @@ export default function Terminal() {
   }
 
   return (
-    <div className="relative w-full rounded-xl border border-dark-600 bg-[#050806] shadow-[0_0_0_1px_rgba(34,197,94,0.08),0_30px_80px_-20px_rgba(0,0,0,0.8)] overflow-hidden font-mono text-[13px] sm:text-sm">
+    <div className="relative w-full rounded-xl border border-primary-500/50 bg-[#050806] shadow-[0_0_40px_-8px_rgba(74,222,128,0.35),0_30px_80px_-20px_rgba(0,0,0,0.8)] overflow-hidden font-mono text-[13px] sm:text-sm">
       {/* title bar */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-dark-800 border-b border-dark-600 text-xs text-gray-500 select-none">
         <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />

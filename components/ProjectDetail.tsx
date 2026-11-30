@@ -61,7 +61,7 @@ const ProjectDetailClient = ({ project }: ProjectDetailProps) => {
   ].filter(p => p.items.length > 0)
 
   return (
-    <div className="min-h-screen bg-dark-900">
+    <div className="min-h-screen">
       {/* Top bar */}
       <header className="sticky top-0 z-40 bg-dark-900/95 backdrop-blur border-b border-dark-700">
         <div className="container mx-auto px-4 max-w-6xl py-3 flex items-center justify-between gap-4">

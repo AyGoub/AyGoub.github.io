@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowDown, Download, Mail } from 'lucide-react'
+import { ArrowDown, Mail } from 'lucide-react'
 import Terminal from '@/components/Terminal'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { projects } from '@/data/projects'
@@ -76,22 +76,12 @@ const Hero = () => {
               ))}
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <a
-                href={t('resume.cvFile')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-500 text-dark-900 font-bold hover:bg-primary-400 transition-colors"
-              >
-                <Download size={16} /> cv.pdf
-              </a>
-              <a
-                href="#contact"
-                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-primary-500 text-primary-400 hover:bg-primary-500/10 transition-colors"
-              >
-                <Mail size={16} /> contact
-              </a>
-            </div>
+            <a
+              href="#contact"
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-500 text-dark-900 font-bold hover:bg-primary-400 transition-colors"
+            >
+              <Mail size={16} /> contact
+            </a>
           </aside>
         </div>
 

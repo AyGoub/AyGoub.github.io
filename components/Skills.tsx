@@ -80,7 +80,7 @@ const Skills = () => {
   ]
 
   return (
-    <section id="skills" className="py-20 bg-dark-900 border-t border-dark-700">
+    <section id="skills" className="py-20 border-t border-dark-700">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           <SectionHeader cmd="tree ~/skills" title={t('skills.title')} lead={t('skills.subtitle')} />

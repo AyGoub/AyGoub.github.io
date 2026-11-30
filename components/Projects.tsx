@@ -12,7 +12,7 @@ const Projects = () => {
   const category = (c: string) => t(`projectCategories.${c.trim()}`)
 
   return (
-    <section id="projects" className="py-20 bg-dark-900 border-t border-dark-700">
+    <section id="projects" className="py-20 border-t border-dark-700">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           <SectionHeader cmd="ls -la ~/projects" title={t('projects.title')} lead={t('projects.subtitle')} />

@@ -3,7 +3,7 @@
 import { ArrowUp } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 
-const links = ['about', 'skills', 'projects', 'tryhackme', 'writeups', 'resume'] as const
+const links = ['about', 'skills', 'projects', 'tryhackme', 'writeups', 'contact'] as const
 
 const Footer = () => {
   const { t } = useLanguage()
